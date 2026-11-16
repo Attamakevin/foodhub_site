@@ -15,14 +15,14 @@ export default async function handler(req,res){
     }
     const it=m.items.find(i=>i.id===l.id),o=it&&it.opts[+l.o];
     if(!it||!it.on||!o)return bad('Some items are no longer available. Please review your order.');
-    food++;if(['Main Meals','Proteins','Sides'].includes(it.cat))needPack=true;const dsc=bestDiscount(m,it),pu=dsc?discounted(o.p,+dsc.pct):o.p;sub+=pu*q;items.push(`${q} x ${it.name} (${o.l}${dsc?', '+dsc.pct+'% off':''}) - ${naira(pu*q)}`);
+    food++;if(['Main Meals','Proteins'].includes(it.cat))needPack=true;const dsc=bestDiscount(m,it),pu=dsc?discounted(o.p,+dsc.pct):o.p;sub+=pu*q;items.push(`${q} x ${it.name} (${o.l}${dsc?', '+dsc.pct+'% off':''}) - ${naira(pu*q)}`);
   }
   if(!food)return bad('Please add a meal to your order.');
-  if(needPack&&(m.s.packs||[]).length&&!packQty)return bad('Please add at least one pack for your meals.');
   if(!items.length)return bad('Your order is empty.');
   const name=String(b.name||'').trim().slice(0,80),phone=String(b.phone||'').trim().slice(0,30),email=String(b.email||'').trim().slice(0,120);
   if(!name||!phone||!/^\S+@\S+\.\S+$/.test(email))return bad('Please enter your name, phone number and a valid email address.');
   const type=['Delivery','Pickup','Dine in at our restaurant'].includes(b.type)?b.type:'Pickup',dv=type==='Delivery';
+  if(type!=='Dine in at our restaurant'&&needPack&&(m.s.packs||[]).length&&!packQty)return bad('Please add at least one pack for your meals. Packs are not needed for dine-in orders.');
   const address=String(b.address||'').trim().slice(0,300);let fee=0;
   if(dv){fee=feeFor(m.s,b.area);if(fee==null||!address)return bad('Please enter your address and choose a listed delivery area.')}
   const total=sub+fee,note=String(b.note||'').slice(0,300);

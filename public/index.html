@@ -65,7 +65,7 @@ footer{background:#0a0a0a;color:#cfcfcf;padding:36px 0 22px;font-size:.92rem;mar
 <div id="app"></div><div id="toast"></div><div id="alm"></div><div id="alc"></div><div id="pkm"></div>
 <script>
 var D=null,E=null,KEY=(function(){try{return sessionStorage.getItem('fh_key')||''}catch(e){return ''}})(),cat='All',cart=[];
-var CATS=['Main Meals','Bowls','Promotional Offers','Proteins','Sides','Pastries','Celebration Cakes','Drinks','Fresh Juices','Ice Creams'],MAIN='Main Meals',PROMO='Promotional Offers',at='menu',af='All',sub='All',ed=null,TG=['Leadership','Management Team','The Wider Team'];
+var CATS=['Main Meals','Swallows','Bowls','Promotional Offers','Proteins','Sides','Pastries','Celebration Cakes','Drinks','Fresh Juices','Ice Creams'],MAIN='Main Meals',PROMO='Promotional Offers',at='menu',af='All',sub='All',ed=null,TG=['Leadership','Management Team','The Wider Team'];
 try{cart=JSON.parse(localStorage.getItem('fh_cart')||'[]')}catch(e){}
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -167,7 +167,7 @@ $('#adw').style.display=c.dv?'block':'none';$('#fr').style.display=c.dv?'flex':'
 $('#fr').innerHTML=c.dv?(c.quote?'<span>Delivery fee</span><span>Quote on WhatsApp</span>':(c.n===''?'<span>Delivery fee</span><span>Select your area</span>':'<span>Delivery to '+esc(a.n)+'</span><span>'+N(c.fee)+'</span>')):'';
 $('#tt').textContent=N(t);$('#pa').textContent=N(t);$('#pb').style.display=c.quote?'none':'block';$('#qn').style.display=c.quote?'block':'none';
 var pw=document.getElementById('pw');if(pw){var pm=packMissing($('#f').value);pw.style.display=pm?'block':'none';if(pm)document.getElementById('pwt').textContent=packMsg($('#f').value)+' Packs are not needed for dine-in.'}
-$('#pbtn').textContent=c.quote?'Ask for a Delivery Quote on WhatsApp':'Continue to Payment'}
+$('#pbtn').textContent=c.quote?'Ask for a Delivery Quote on WhatsApp':'I Have Paid, Continue to WhatsApp'}
 function checkout(){if(!lines().length||packMissing()){location.hash='#/cart';return ''}
 var op=D.s.areas.map(function(a){return '<option value="'+esc(a.n)+'">'+esc(a.n)+'</option>'}).join('');
 return shell('<section><div class="w two"><div><h1 style="font-size:2.2rem">Checkout</h1><label>Full name</label><input id="n"><label>Phone number</label><input id="p" type="tel"><label>Email address (for your payment receipt)</label><input id="em" type="email"><label>How would you like to receive your order?</label><select id="f" onchange="pref=this.value;upd()"><option>Delivery</option><option>Pickup</option><option>Dine in at our restaurant</option></select><div id="adw"><label>Delivery address</label><textarea id="a" rows="2" oninput="detect()" placeholder="House number, street, area"></textarea><label>Delivery area (picked from your address, change it if needed)</label><select id="ar" onchange="upd()"><option value="">Select your area</option>'+op+'<option value="__o">My area is not listed</option></select></div><label>Note (optional)</label><textarea id="t" rows="2"></textarea></div>'+

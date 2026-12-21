@@ -1,6 +1,7 @@
 import {isAdmin} from '../lib/auth.js';
-import {allBlobs} from '../lib/orders.js';
+import {list} from '@vercel/blob';
 import * as sb from '../lib/sb.js';
+async function allBlobs(prefix){const out=[];let cursor;do{const r=await list({prefix,limit:1000,cursor});out.push(...r.blobs);cursor=r.hasMore?r.cursor:undefined}while(cursor);return out}
 const isBlobUrl=u=>typeof u==='string'&&/blob\.vercel-storage\.com\//.test(u);
 const nameOf=u=>new URL(u).pathname.replace(/^\/+/,'').replace(/^photos\//,'');
 const refOf=p=>p.replace(/^orders\//,'').replace(/-[a-z0-9]+\.json$/i,'');
